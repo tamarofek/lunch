@@ -232,7 +232,7 @@
     return { key: `${p.year}-${p.month}-${p.day}`, min: toMin(`${hh}:${p.minute}`) };
   }
   function windows(r) {
-    const out = []; let a = toMin(r.open); const z = toMin(r.close);
+    const out = []; let a = toMin(r.open); const z = Math.min(toMin(r.close), toMin('13:30'));
     while (a + 15 <= z) { out.push(toHM(a) + '-' + toHM(a + 15)); a += 15; }
     return out;
   }
