@@ -191,7 +191,7 @@
     <div class="saved" id="tSaved"></div>
   </section>
  </div>
-  <div class="ver">v2.1</div>
+  <div class="ver">v2.2</div>
 </main>
 
 <script>
@@ -215,7 +215,7 @@
     { id: 'off',     c: '#d6d1ca', e: '❌', t: 'לא בעבודה היום' },
   ];
   const np = v => (v && v !== 'any') ? v : null;
-  const PREF_TIMES = () => { const out = []; for (let m = 690; m <= 840; m += 15) out.push(toHM(m)); return out; };
+  const PREF_TIMES = () => { const out = []; for (let m = 690; m <= 765; m += 15) out.push(toHM(m)); return out; };
   const AV = ['#ffb4a2', '#ffcf5c', '#7ae582', '#c3d3ff', '#e8c39e', '#f7b2d9', '#b8e0d2', '#ff9f68'];
   const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
 
