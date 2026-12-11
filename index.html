@@ -191,7 +191,7 @@
     <div class="saved" id="tSaved"></div>
   </section>
  </div>
-  <div class="ver">v2.0</div>
+  <div class="ver">v2.1</div>
 </main>
 
 <script>
@@ -408,8 +408,6 @@
     const send = $('waSend'), rem = $('waRemind');
     if (c.meet != null) {
       let msg = `🍽️ *ארוחת צהריים היום*\nיושבים לאכול בשעה *${toHM(c.meet)}*`;
-      if (c.pickup != null) msg += `\n🛵 יוצאים לאסוף משלוחים ב־${toHM(c.pickup)}`;
-      if (c.heat != null) msg += `\n🔥 מי שמחמם אוכל: לחמם ב־${toHM(c.heat)}`;
       msg += `\n\nמגיעים: ${c.joiners.map(e => e.name).join(', ')}`;
       send.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
       send.setAttribute('aria-disabled', 'false');
