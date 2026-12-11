@@ -166,19 +166,7 @@
       <div><label class="f" for="sHeat">🔥 דקות חימום לפני</label><input id="sHeat" type="number" min="0" max="60"></div>
     </div>
   </section>
-  <section class="card">
-    <h2>🍽️ שעות המסעדות</h2>
-    <div class="rest">🍝 איטלקית</div>
-    <div class="row2">
-      <div><label class="f" for="sItOpen">פתיחה</label><input id="sItOpen" type="time"></div>
-      <div><label class="f" for="sItClose">סגירה</label><input id="sItClose" type="time"></div>
-    </div>
-    <div class="rest">🥩 באביס</div>
-    <div class="row2">
-      <div><label class="f" for="sBaOpen">פתיחה</label><input id="sBaOpen" type="time"></div>
-      <div><label class="f" for="sBaClose">סגירה</label><input id="sBaClose" type="time"></div>
-    </div>
-  </section>
+  <input id="sItOpen" type="hidden"><input id="sItClose" type="hidden"><input id="sBaOpen" type="hidden"><input id="sBaClose" type="hidden">
   <input id="sLink" type="hidden">
   <button class="btn save" id="sSave" type="button">💾 שמירת הגדרות</button>
   <div class="saved" id="sSaved"></div>
@@ -215,7 +203,7 @@
     { id: 'off',     c: '#d6d1ca', e: '❌', t: 'לא בעבודה היום' },
   ];
   const np = v => (v && v !== 'any') ? v : null;
-  const PREF_TIMES = () => { const out = []; for (let m = 690; m <= 765; m += 15) out.push(toHM(m)); return out; };
+  const PREF_TIMES = () => { const out = []; for (let m = 690; m <= 795; m += 15) out.push(toHM(m)); return out; };
   const AV = ['#ffb4a2', '#ffcf5c', '#7ae582', '#c3d3ff', '#e8c39e', '#f7b2d9', '#b8e0d2', '#ff9f68'];
   const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
 
