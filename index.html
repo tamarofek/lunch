@@ -42,7 +42,7 @@
   .opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #5c5650}
   .opt.on{background:var(--c);transform:translate(2px,2px);box-shadow:0 0 0 #5c5650;outline:1.5px solid #5c5650;outline-offset:-5px}
   .opt:disabled{opacity:.5;cursor:not-allowed}
-  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .chips{display:grid;grid-template-columns:130px;justify-content:center;gap:8px}
   .chip{font:inherit;font-size:14px;font-weight:600;direction:ltr;color:var(--ink);background:#fff;border:1.5px solid #5c5650;border-radius:10px;padding:8px 2px;cursor:pointer;box-shadow:2px 2px 0 #5c5650}
   .chip.on{background:#5c5650;color:#ffcf5c;transform:translate(2px,2px);box-shadow:none}
   .chip:disabled{opacity:.5;cursor:not-allowed}
@@ -212,6 +212,7 @@
     { id: 'friends', c: '#a9bfff', e: '👋', t: 'אוכל/ת עם אחרים' },
     { id: 'off',     c: '#d6d1ca', e: '❌', t: 'לא בעבודה היום' },
   ];
+  const np = v => (v && v !== 'any') ? v : null;
   const PREF_TIMES = () => { const out = []; for (let m = 690; m <= 840; m += 15) out.push(toHM(m)); return out; };
   const AV = ['#ffb4a2', '#ffcf5c', '#7ae582', '#c3d3ff', '#e8c39e', '#f7b2d9', '#b8e0d2', '#ff9f68'];
   const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
@@ -350,15 +351,15 @@
     if (isOrder || isPref) {
       $('winLbl').textContent = isOrder ? `לאיזה חלון זמן הזמנת מ${ST[curStatus].t}?` : 'מתי נוח לך לאכול? (לא חובה)';
       const chips = $('winChips'); chips.innerHTML = '';
-      const opts = isOrder ? windows(cfg[curStatus]) : ['', ...PREF_TIMES()];
+      const opts = isOrder ? windows(cfg[curStatus]) : ['any', ...PREF_TIMES()];
       opts.forEach(w => {
         const b = document.createElement('button');
         b.type = 'button';
-        const cur = isOrder ? draft.window : (draft.pref || '');
-        b.className = 'chip' + (cur === w ? ' on' : '') + (w === '' ? ' any' : '');
-        b.disabled = lk || !online; b.textContent = w === '' ? '🤷 לא משנה לי' : w;
+        const cur = isOrder ? draft.window : draft.pref;
+        b.className = 'chip' + (cur === w ? ' on' : '') + (w === 'any' ? ' any' : '');
+        b.disabled = lk || !online; b.textContent = w === 'any' ? '🤷 לא משנה לי' : w;
         b.style.setProperty('--c', ST[curStatus].c);
-        b.onclick = () => { if (isOrder) draft.window = w; else draft.pref = w || null; dirty = true; $('saved').textContent = ''; render(); };
+        b.onclick = () => { if (isOrder) draft.window = w; else draft.pref = w; dirty = true; $('saved').textContent = ''; render(); };
         chips.appendChild(b);
       });
     }
@@ -366,7 +367,7 @@
     const sb = $('submitBtn');
     sb.hidden = !me;
     const ready = draft.status && (!ST[draft.status].order || draft.window);
-    const same = mine && mine.status === draft.status && (mine.window || null) === (draft.window || null) && (mine.pref || null) === (draft.pref || null);
+    const same = mine && mine.status === draft.status && (mine.window || null) === (draft.window || null) && np(mine.pref) === np(draft.pref);
     sb.className = 'btn go' + (same ? ' done' : '');
     sb.textContent = saving ? 'שולח…' : same ? '✓ הסימון שלך להיום נשמר' : mine ? '🔄 שלח עדכון' : '✓ שליחה';
     sb.disabled = lk || !online || saving || !ready || same;
@@ -432,7 +433,7 @@
     if (ST[id].order && !draft.window) flash('בחרו חלון זמן 👇'); else $('saved').textContent = '';
     render();
   }
-  $('submitBtn').addEventListener('click', () => save(draft.status, draft.window, draft.pref));
+  $('submitBtn').addEventListener('click', () => save(draft.status, draft.window, np(draft.pref)));
 
   let saving = false;
   async function save(status, window, pref) {
